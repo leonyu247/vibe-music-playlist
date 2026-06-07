@@ -61,6 +61,18 @@ def handle_oauth_callback() -> None:
 def get_spotify_client() -> spotipy.Spotify | None:
     """Return an authenticated Spotipy client, refreshing the token if needed."""
     token_info = st.session_state.get("spotify_token")
+
+    if not token_info:
+        # Restore from Spotipy's disk cache after a page refresh
+        try:
+            oauth = _get_oauth()
+            token_info = oauth.validate_token(oauth.cache_handler.get_cached_token())
+            if token_info:
+                st.session_state["spotify_token"] = token_info
+                st.session_state["login_time"] = time.time()
+        except Exception:
+            pass
+
     if not token_info:
         return None
 
@@ -88,3 +100,7 @@ def logout() -> None:
     global _logout_timestamp
     _logout_timestamp = time.time()
     _clear_session()
+    try:
+        os.remove(".cache")
+    except FileNotFoundError:
+        pass
