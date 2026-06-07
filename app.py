@@ -39,6 +39,16 @@ with st.sidebar:
 st.title("Vibe Music Playlist")
 st.caption("Describe a mood or scene — get a Spotify playlist instantly.")
 
+st.markdown("""
+<style>
+.stTextArea textarea {
+    resize: none !important;
+    height: 80px !important;
+    max-height: 80px !important;
+    overflow-y: auto !important;
+}
+</style>
+""", unsafe_allow_html=True)
 vibe = st.text_area(
     "What's your vibe?",
     placeholder="e.g. late night drive through a rainy city",
@@ -92,6 +102,7 @@ if st.session_state.get("generating"):
     st.session_state["tracks"] = tracks
     st.session_state["playlist_name"] = playlist_data.get("playlist_name", "Vibe Playlist")
     st.session_state["playlist_description"] = playlist_data.get("description", "")
+    st.rerun()
 
 # --- Track List ---
 if "tracks" in st.session_state:
