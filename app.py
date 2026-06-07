@@ -39,7 +39,16 @@ with st.sidebar:
 st.title("Vibe Music Playlist")
 st.caption("Describe a mood or scene — get a Spotify playlist instantly.")
 
-st.markdown("<style>.stTextArea textarea { resize: none !important; }</style>", unsafe_allow_html=True)
+st.markdown("""
+<style>
+.stTextArea textarea {
+    resize: none !important;
+    height: 80px !important;
+    max-height: 80px !important;
+    overflow-y: auto !important;
+}
+</style>
+""", unsafe_allow_html=True)
 vibe = st.text_area(
     "What's your vibe?",
     placeholder="e.g. late night drive through a rainy city",
